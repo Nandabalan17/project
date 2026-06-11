@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verify and view certificates issued by Aurelia Learning Institute.">
+  <title>Certify | Certificate Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="home">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Certify home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 10.4-6.8 18.3-16 22C14.8 40.3 8 32.4 8 22V10l16-6Zm-7 20 5 5 10-11" /></svg>
+        </span>
+        <span>Certify<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#find">Verify Certificate</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="nav-cta" href="#find">Verify now</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Trusted certificate lookup</div>
+          <h1>Find your certificate.<br><em>Preview it instantly.</em></h1>
+          <p>Search by participant name, preview the certificate on this page, download it, or add your achievement to LinkedIn.</p>
+          <div class="hero-stats" aria-label="Platform statistics">
+            <div><strong>25K+</strong><span>Certificates issued</span></div>
+            <div><strong>Instant</strong><span>Certificate access</span></div>
+            <div><strong>40+</strong><span>Learning programs</span></div>
+          </div>
+        </div>
+
+        <div class="search-card glass" id="find">
+          <div class="search-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+          </div>
+          <span class="section-label">Certificate lookup</span>
+          <h2>Find your certificate</h2>
+          <p>Enter the participant name to find matching certificates.</p>
+          <form class="search-form" id="searchForm" novalidate>
+            <label class="sr-only" for="searchInput">Participant name</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <input id="searchInput" type="search" placeholder="e.g. Nanda" autocomplete="off">
+            </div>
+            <button class="primary-btn" type="submit">
+              <span>Search certificates</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </form>
+          <div class="form-message" id="formMessage" role="alert"></div>
+          <p class="search-hint">Try: <button type="button" data-demo-name="Nanda">Nanda</button>, <button type="button" data-demo-name="Aravind">Aravind</button>, <button type="button" data-demo-name="Arun">Arun</button>, or <button type="button" data-demo-name="Sathya">Sathya</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section container" id="results" aria-live="polite">
+      <div class="results-heading">
+        <div>
+          <span class="section-label">Search results</span>
+          <h2 id="resultsTitle">Certificate results</h2>
+        </div>
+        <span class="result-count" id="resultCount">0 certificates</span>
+      </div>
+      <div class="loading-state" id="loadingState" hidden>
+        <span class="spinner"></span>
+        <p>Searching certificates...</p>
+      </div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5V6.8c0-.7.4-1.3 1-1.6l7-3.2 7 3.2c.6.3 1 .9 1 1.6v12.7l-8-3.6-8 3.6Z"/><path d="M12 2v13.9"/></svg></div>
+        <h3>Search by participant name</h3>
+        <p>Matching certificates will appear here with an inline preview and download button.</p>
+      </div>
+      <div class="results-grid" id="resultsGrid"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div>
+          <span class="section-label">Your certificate library</span>
+          <h2>Celebrate every achievement.</h2>
+          <p>Our certificate portal makes it easy to find and showcase the learning milestones you earned with Aurelia Learning Institute.</p>
+        </div>
+        <div class="feature-grid">
+          <article><span>01</span><h3>Fast search</h3><p>Find certificates quickly using the participant name.</p></article>
+          <article><span>02</span><h3>Simple sharing</h3><p>Add your achievements directly to your professional LinkedIn profile.</p></article>
+          <article><span>03</span><h3>Clear previews</h3><p>Review certificate details and see a polished preview before downloading.</p></article>
+          <article><span>04</span><h3>Always accessible</h3><p>Access your certificates around the clock from any modern device.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 10.4-6.8 18.3-16 22C14.8 40.3 8 32.4 8 22V10l16-6Zm-7 20 5 5 10-11"/></svg></span><span>Certify<span class="brand-dot">.</span></span></a>
+        <p>Aurelia Learning Institute<br>Recognizing skills. Inspiring progress.</p>
+      </div>
+      <div><h3>Explore</h3><a href="#home">Home</a><a href="#find">Verify Certificate</a><a href="#about">About</a></div>
+      <div><h3>Connect</h3><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">X / Twitter</a></div>
+      <div><h3>Contact</h3><a href="mailto:hello@aurelia.edu">hello@aurelia.edu</a><span>+1 (555) 014-7284</span></div>
+    </div>
+    <div class="footer-bottom container"><span>&copy; <span id="currentYear"></span> Aurelia Learning Institute</span><span>Privacy Policy &nbsp; Terms of Use</span></div>
+  </footer>
+
+  <div class="modal" id="certificateModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-shell">
+      <div class="modal-topbar">
+        <div><span class="modal-kicker">Certificate preview</span><h2 id="modalTitle">Certificate</h2></div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Close certificate preview"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="certificate-stage" id="certificateStage"></div>
+        <aside class="details-panel" id="detailsPanel"></aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
